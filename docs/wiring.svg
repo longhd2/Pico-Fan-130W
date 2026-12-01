@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700">
+<rect width="1100" height="700" fill="#f7f9fc"/>
+<g font-family="Arial,sans-serif" fill="#172b42">
+<text x="36" y="42" font-size="28" font-weight="bold">Pico-Fan-130W | V1.1</text>
+<text x="36" y="70" font-size="15">Low-voltage isolated DC wiring • NTC + fan PWM + active buzzer</text>
+<rect x="410" y="135" width="250" height="365" rx="16" fill="#e1f1e6" stroke="#24764d" stroke-width="2"/>
+<text x="535" y="164" text-anchor="middle" font-size="21" font-weight="bold">Raspberry Pi Pico</text>
+<g font-size="15"><text x="424" y="205">3V3 OUT / 36</text><text x="424" y="285">GP26 / 31</text><text x="424" y="407">AGND / 33</text><text x="646" y="245" text-anchor="end">GP15 / 20</text><text x="646" y="445" text-anchor="end">GP16 / 21</text><text x="535" y="482" text-anchor="middle">GND / 18</text></g>
+<g stroke="#be4545" stroke-width="3" fill="none"><path d="M410 200 H120 V222"/><path d="M760 116 H950 V140 M760 116 V140"/><path d="M410 200 H375 V105 H1030 V365"/></g>
+<text x="760" y="104" font-size="15">+V FAN (rated DC voltage)</text><text x="1030" y="93" text-anchor="end" font-size="13">3.3 V buzzer supply</text>
+<g stroke="#34485b" stroke-width="2" fill="none" stroke-linejoin="round">
+<rect x="108" y="222" width="24" height="38" fill="#ead7ad"/><path d="M120 260 V280 H410 M120 280 V310"/><rect x="108" y="310" width="24" height="52" fill="#dbe1e8"/><path d="M100 360 L140 310 M120 362 V402 H410 M250 280 V330 M230 330 H270 M230 340 H270 M250 340 V402"/>
+<path d="M660 240 H690"/><rect x="690" y="230" width="50" height="20" fill="#ead7ad"/><path d="M740 240 H795 V280 H820 M795 280 V320"/><rect x="783" y="320" width="24" height="45" fill="#ead7ad"/><path d="M795 365 V550"/>
+<path d="M820 260 V300 M830 260 V275 M830 280 V290 M830 295 V310 M830 260 H850 V205 M830 310 H850 V550"/>
+<rect x="816" y="140" width="68" height="65" rx="8" fill="#e0e8f1"/><circle cx="850" cy="172" r="22"/><path d="M850 150 V194 M828 172 H872"/>
+<path d="M850 116 V140 M850 205 H950 V182 M950 165 V116"/><path d="M938 165 H962 M938 182 L962 182 L950 165 Z" fill="#fff"/><path d="M938 165 H962" stroke-width="3"/>
+<path d="M660 440 H690"/><rect x="690" y="430" width="50" height="20" fill="#ead7ad"/><path d="M740 440 H795 V475 H820 M795 475 V490"/><rect x="783" y="490" width="24" height="38" fill="#ead7ad"/><path d="M795 528 V550"/>
+<path d="M820 455 V495 M820 465 L850 440 V410 H1030 V405 M820 485 L850 510 V550"/><path d="M837 498 L850 510 L846 493" fill="#34485b"/>
+<rect x="1004" y="365" width="52" height="40" rx="9" fill="#d7e4f3"/><path d="M1030 410 H970 V397 M970 380 V345 H1030 V365"/><path d="M958 380 H982 M958 397 L982 397 L970 380 Z" fill="#fff"/>
+<path d="M535 500 V550 M90 550 H1040 M120 402 V550"/>
+<path d="M535 550 V570 M520 570 H550 M525 578 H545 M530 586 H540"/>
+</g>
+<g font-size="14"><text x="145" y="246">R1 10k 1%</text><text x="145" y="340">NTC 10k B3950</text><text x="275" y="336">100nF</text><text x="715" y="220" text-anchor="middle">100Ω</text><text x="775" y="350" text-anchor="end">10k</text><text x="892" y="153">FAN</text><text x="967" y="176">D1</text><text x="865" y="285">Q1 AO3400A</text><text x="715" y="420" text-anchor="middle">1kΩ</text><text x="775" y="515" text-anchor="end">10k</text><text x="865" y="477">Q2 S8050</text><text x="1030" y="357" text-anchor="middle">BZ1</text><text x="945" y="392" text-anchor="end">D2</text><text x="535" y="606" text-anchor="middle">Common isolated DC ground</text></g>
+<g fill="#34485b"><circle cx="120" cy="280" r="4"/><circle cx="250" cy="280" r="4"/><circle cx="250" cy="402" r="4"/><circle cx="795" cy="280" r="4"/><circle cx="795" cy="475" r="4"/><circle cx="850" cy="205" r="4"/><circle cx="850" cy="116" r="4"/></g>
+<text x="36" y="646" font-size="14">Fan third wire: leave isolated. D1/D2 cathode to positive supply. BZ1: active 3.3 V buzzer.</text>
+<text x="36" y="670" font-size="14">Use only isolated low-voltage DC; no connection to the AC mains primary.</text>
+</g></svg>
