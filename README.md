@@ -1,18 +1,43 @@
-# Pico-Fan-130W
+# Pico-Fan-130W — V1.1
 
-Bộ điều khiển quạt làm mát bộ sạc 130 W bằng Raspberry Pi Pico, MicroPython, NTC MF52B 10K B3950 và quạt laptop 3 dây.
+Điều khiển quạt làm mát bộ sạc 130 W bằng Raspberry Pi Pico, NTC MF52B 10K B3950, quạt 3 dây và còi chủ động 3,3 V.
 
-## Đấu nối phía điện áp thấp cách ly
+![Sơ đồ đấu dây](docs/wiring.svg)
 
-- 3V3 OUT (chân 36) -> điện trở 10 kΩ 1% -> GP26/ADC0 (chân 31) -> NTC 10 kΩ -> AGND (chân 33). Tụ 100 nF từ GP26 xuống AGND.
-- GP15 (chân 20) -> điện trở 100 Ω -> Gate MOSFET logic-level AO3400A; điện trở 10 kΩ từ Gate xuống GND.
-- Source MOSFET -> GND chung; Drain -> dây âm quạt; dây dương quạt -> nguồn DC đúng định mức quạt. Diode Schottky phù hợp mắc song song quạt, cathode về dương, anode về Drain.
-- Dây thứ ba để hở, cách điện; kiểm tra sơ đồ chân thực tế, không dựa vào màu dây. Không cấp quạt từ GPIO.
+## Đấu nối DC cách ly
+
+| Chức năng | GPIO | Chân vật lý |
+|---|---|---|
+| NTC | GP26 | 31 |
+| PWM quạt | GP15 | 20 |
+| Còi | GP16 | 21 |
+| 3V3 OUT | | 36 |
+| AGND | | 33 |
+| GND | | 18 |
+
+- 3V3 OUT → R1 10kΩ 1% → GP26 → NTC 10kΩ → AGND. Tụ 100nF từ GP26 xuống AGND.
+- GP15 → 100Ω → Gate AO3400A; điện trở 10kΩ từ Gate xuống GND. Source nối GND, Drain nối âm quạt, dương quạt nối nguồn DC đúng định mức. D1 Schottky song song quạt, cathode nối dương, anode nối Drain.
+- GP16 → 1kΩ → Base S8050; điện trở 10kΩ từ Base xuống GND. Emitter nối GND, Collector nối âm còi chủ động 3,3 V; dương còi nối nguồn 3,3 V đủ dòng. D2 bảo vệ còi loại điện từ, cathode nối dương. Đối chiếu chân transistor theo datasheet.
+- Dây thứ ba quạt để hở và cách điện. Các nguồn DC cách ly dùng chung GND. Không cấp tải trực tiếp từ GPIO.
+
+## Điều khiển
+
+| Nhiệt độ | PWM | Còi |
+|---|---|---|
+| ≤35°C | 30% | Tắt |
+| 35–60°C | Tăng tuyến tính | Tắt |
+| 60–70°C | 100% | Tắt nếu chưa kích cảnh báo |
+| 70–75°C | 100% | Bíp mỗi 5 giây |
+| 75–80°C | 100% | Bíp mỗi giây |
+| ≥80°C | 100% | Liên tục |
+| Lỗi NTC | 100% | 3 bíp mỗi 4 giây |
+
+Cảnh báo giữ đến khi nhiệt độ xuống dưới 65°C. Khi bật nguồn, còi bíp một tiếng và quạt chạy tối đa 2 giây. Tăng PWM nhanh, giảm từ từ. Còi chạy không chặn vòng điều khiển.
 
 ## Cài đặt
 
-Cài MicroPython cho Pico, mở Thonny, lưu `main.py` vào bộ nhớ Pico và khởi động lại. Quạt chạy 100% trong 2 giây; sau đó giảm từ từ. Dưới 35°C PWM 30%, từ 35–60°C tăng tuyến tính, từ 60°C PWM 100%. Lỗi NTC đứt/chập phát hiện được hoặc lỗi đọc trong vòng lặp: PWM 100%.
+Cài MicroPython cho Pico, mở Thonny và lưu main.py lên Pico. Xem nhiệt độ, PWM và trạng thái cảnh báo qua Serial.
 
-## Kiểm thử và giới hạn
+## Lưu ý kỹ thuật
 
-Chưa kiểm thử trên phần cứng. PWM 100 Hz điều khiển qua nguồn chỉ là cấu hình thử nghiệm, không phải mọi quạt 3 dây đều hỗ trợ. Kiểm tra quạt khởi động và chạy liên tục ở mức PWM thấp; tăng FAN_MIN nếu cần. PWM không đồng nghĩa với RPM; chưa đọc TACH. Nếu quạt không tương thích, dùng điều chỉnh điện áp DC phù hợp. Cảm biến rơi khỏi tản nhiệt, Pico mất nguồn hoặc treo máy không được bảo vệ đầy đủ bằng phần mềm này. Cần bảo vệ quá nhiệt độc lập cho bộ sạc. Chỉ thao tác trên nguồn DC cách ly, ngắt điện và tránh phần sơ cấp điện lưới. Cố định NTC bằng vật liệu dẫn nhiệt cách điện ở vùng thứ cấp an toàn.
+PWM 100 Hz và các ngưỡng nhiệt có thể điều chỉnh trong main.py. Không phải mọi quạt 3 dây hỗ trợ PWM qua nguồn; tăng FAN_MIN nếu quạt không quay ổn định. Chưa sử dụng dây TACH để đo RPM hoặc phát hiện kẹt quạt. Còi không thay thế bảo vệ quá nhiệt độc lập. Chỉ đấu nối vùng DC cách ly, không nối phần sơ cấp điện lưới. Ngắt điện trước khi thao tác; gắn NTC bằng vật liệu dẫn nhiệt cách điện tại vùng thứ cấp an toàn.
